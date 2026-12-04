@@ -1,0 +1,99 @@
+#include <bits/stdc++.h>
+
+int main()
+{
+
+    int t;
+    std::cin >> t; // Read number of test cases
+
+    while (t--){
+        int n;
+        std::cin >> n;
+
+        int m = (n * (n - 1)) / 2;
+
+        std::vector<int> a(m);
+        for (auto &it : a){
+            std::cin >> it;
+        }
+        //----------------------------------TC->O(nlogn)------------------------
+        sort(a.begin(), a.end());
+
+        // Reconstruct array 'a' from sorted 'b'
+        // Step: (--n) is used to pick every next smallest element
+        // The smallest element occurs (n-1) times, next smallest (n-2) times, etc.
+        for (int i = 0; i < m; i += (--n)){ //!Understand this
+            std::cout << a[i] << ' '; // Print the reconstructed element
+        }
+
+        // Any large number 10^9 works to satisfy the constraints
+        std::cout << 1000000000 << "\n";
+    }
+
+    return 0;
+}
+
+/*
+    C. Assembly via Minimums
+
+    Time Limit: 2 seconds
+    Memory Limit: 256 megabytes
+
+    Sasha has an array a of n integers. He got bored and for all i, j (i < j), he wrote down the minimum value of ai and aj. He obtained a new array b of size n * (n - 1) / 2.
+
+    For example, if a = [2, 3, 5, 1], he would write:
+
+    [min(2, 3), min(2, 5), min(2, 1), min(3, 5), min(3, 1), min(5, 1)] = [2, 2, 1, 3, 1, 1].
+
+    Then, he randomly shuffled all the elements of the array b.
+
+    Unfortunately, he forgot the array a, and your task is to restore any possible array a from which the array b could have been obtained.
+
+    The elements of array a should be in the range [-10^9, 10^9].
+
+    Input
+
+    The first line contains a single integer t (1 <= t <= 200) — the number of test cases.
+
+    The first line of each test case contains a single integer n (2 <= n <= 10^3) — the length of array a.
+
+    The second line of each test case contains n * (n - 1) / 2 integers b1, b2, ..., b[n * (n - 1) / 2] (-10^9 <= bi <= 10^9) — the elements of array b.
+
+    It is guaranteed that the sum of n over all tests does not exceed 10^3 and for each array b in the test, there exists an original array.
+
+    Output
+
+    For each test case, output any possible array a of length n.
+
+    Example
+
+    Input:
+    5
+    3
+    1 3 1
+    2
+    10
+    4
+    7 5 3 5 3 3
+    5
+    2 2 2 2 2 2 2 2 2 2
+    5
+    3 0 0 -2 0 -2 0 0 -2 -2
+
+    Output:
+    1 3 3
+    10 10
+    7 5 3 12
+    2 2 2 2 2
+    0 -2 0 3 5
+
+    Note
+
+    In the first sample, Sasha chose the array [1, 3, 3], then the array b will look like:
+
+    [min(a1, a2) = 1, min(a1, a3) = 1, min(a2, a3) = 3].
+
+    After shuffling its elements, the array can look like [1, 3, 1].
+
+    In the second sample, there is only one pair, so the array [10, 10] is suitable. Another suitable array could be [15, 10].
+*/
