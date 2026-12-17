@@ -54,12 +54,19 @@ int main(){
         }
         //------------------------------TC->O(N)---------------------------
         long long sum = 0;
+        long long modifiedSum = 0;
         int mx = 0;
 
         for (int i = 0; i < n; i++) {
             mx = std::max(mx, arr[i]);
-            sum += std::max(mx, x);
-            std::cout << sum << " ";
+            sum += mx;
+            modifiedSum += std::max(mx, x);
+            long long ans = std::max(
+                x + modifiedSum,
+                sum + std::max(mx, x)
+            );
+
+            std::cout << ans << " ";
         }
         std::cout << '\n';
     }
