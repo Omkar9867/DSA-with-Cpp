@@ -20,8 +20,8 @@ void solve(){
 }
 
 int main(){
-    int t;
-    std::cin >> t;
+    int t = 1;
+    // std::cin >> t;
     while(t--){
         solve();
     }
